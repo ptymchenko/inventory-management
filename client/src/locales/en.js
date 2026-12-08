@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -126,6 +127,48 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    submitted: {
+      title: 'Submitted Orders',
+      loadError: 'Failed to load submitted orders',
+      empty: 'No restock orders have been submitted yet.',
+      table: {
+        orderNumber: 'Order Number',
+        submittedDate: 'Submitted',
+        items: 'Items',
+        totalCost: 'Total Cost',
+        leadTime: 'Lead Time (days)',
+        expectedDelivery: 'Expected Delivery'
+      }
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan a restock order within a budget, based on demand forecasts',
+    budgetLabel: 'Restocking budget',
+    budgetHint: 'Items with rising demand come first, then the largest shortfall.',
+    recommendedItems: 'Recommended Items',
+    totalSpent: 'Total Spent',
+    budgetLeft: 'Budget Left',
+    noRecommendations: 'No items fit the current budget. Increase the budget to see recommendations.',
+    placeOrder: 'Place Order',
+    placingOrder: 'Placing order...',
+    orderPlaced: 'Order {orderNumber} was submitted.',
+    viewOrders: 'View in Orders',
+    loadError: 'Failed to load demand forecasts',
+    submitError: 'Failed to place the restock order',
+    table: {
+      sku: 'SKU',
+      itemName: 'Item Name',
+      trend: 'Trend',
+      stock: 'In Stock',
+      forecast: 'Forecast',
+      quantity: 'Order Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time (days)'
     }
   },
 
@@ -302,6 +345,32 @@ export default {
     dueDate: 'Due Date',
     addTask: 'Add Task',
     noTasks: 'No tasks yet. Add your first task above!'
+  },
+
+  // Purchase Order Modal
+  purchaseOrder: {
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order',
+    orderId: 'Order ID',
+    itemSku: 'Item SKU',
+    itemName: 'Item Name',
+    shortage: 'Shortage',
+    units: 'units',
+    supplierName: 'Supplier Name',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost (USD)',
+    total: 'Total (USD)',
+    expectedDeliveryDate: 'Expected Delivery Date',
+    notes: 'Notes',
+    poId: 'PO ID',
+    status: 'Status',
+    createdDate: 'Created Date',
+    submit: 'Create PO',
+    submitting: 'Creating...',
+    cancel: 'Cancel',
+    close: 'Close',
+    createFailed: 'Failed to create purchase order',
+    loadFailed: 'Failed to load purchase order'
   },
 
   // Language

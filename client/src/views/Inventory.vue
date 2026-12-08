@@ -8,6 +8,17 @@
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
+      <div v-if="lowStockCount > 0" class="low-stock-alert" role="alert">
+        <span>{{ t('inventory.lowStockAlert', { count: lowStockCount }) }}</span>
+        <button
+          type="button"
+          class="low-stock-toggle"
+          :aria-pressed="showLowStockOnly"
+          @click="showLowStockOnly = !showLowStockOnly"
+        >
+          {{ showLowStockOnly ? t('inventory.showAllItems') : t('inventory.showLowStockOnly') }}
+        </button>
+      </div>
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">{{ t('inventory.stockLevels') }} ({{ filteredItems.length }} {{ t('inventory.skus') }})</h3>
@@ -106,6 +117,7 @@ export default {
     const error = ref(null)
     const items = ref([])
     const searchQuery = ref('')
+    const showLowStockOnly = ref(false)
 
     // Modal state
     const showItemModal = ref(false)
@@ -128,9 +140,25 @@ export default {
       }
     }
 
+    // Counts the warehouse/category-filtered items, ignoring the search box and the
+    // low-stock toggle, so the alert does not disappear while the user is narrowing the list.
+    const lowStockCount = computed(() =>
+      items.value.filter(item => getStockStatusKey(item) === 'lowStock').length
+    )
+
+    // The banner (and its toggle) is hidden at zero low-stock items, so release the
+    // filter then. Otherwise the table could stay empty with no control to undo it.
+    watch(lowStockCount, (count) => {
+      if (count === 0) showLowStockOnly.value = false
+    })
+
     // Computed property to filter items by search query and sort by stock status
     const filteredItems = computed(() => {
       let filtered = items.value
+
+      if (showLowStockOnly.value) {
+        filtered = filtered.filter(item => getStockStatusKey(item) === 'lowStock')
+      }
 
       // Apply search filter if query exists
       if (searchQuery.value.trim()) {
@@ -209,6 +237,8 @@ export default {
       error,
       items,
       searchQuery,
+      showLowStockOnly,
+      lowStockCount,
       filteredItems,
       getStockStatus,
       getStockStatusClass,
@@ -315,6 +345,39 @@ export default {
 .clear-search svg {
   width: 18px;
   height: 18px;
+}
+
+.low-stock-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.low-stock-toggle {
+  padding: 0.375rem 0.875rem;
+  background: white;
+  border: 1px solid #ef4444;
+  border-radius: 6px;
+  color: #991b1b;
+  font-size: 0.813rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.low-stock-toggle:hover,
+.low-stock-toggle[aria-pressed="true"] {
+  background: #ef4444;
+  color: white;
 }
 
 .loading,

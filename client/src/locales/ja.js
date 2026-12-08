@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -81,6 +82,10 @@ export default {
     searchPlaceholder: '品目名で検索...',
     clearSearch: '検索をクリア',
     totalItems: '総品目数',
+    lowStockAlert: '{count}件の品目が再発注点以下です',
+    showLowStockOnly: '在庫不足のみ表示',
+    showAllItems: 'すべての品目を表示',
+    lowStockBadgeLabel: '在庫不足 {count}件',
     totalValue: '総価値',
     lowStockItems: '在庫僅少品目',
     warehouses: '倉庫',
@@ -126,6 +131,48 @@ export default {
       status: 'ステータス',
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
+    },
+    submitted: {
+      title: '発注済みの補充注文',
+      loadError: '発注済みの補充注文の読み込みに失敗しました',
+      empty: '送信済みの補充注文はまだありません。',
+      table: {
+        orderNumber: '注文番号',
+        submittedDate: '送信日',
+        items: '品目',
+        totalCost: '合計コスト',
+        leadTime: 'リードタイム(日)',
+        expectedDelivery: '納品予定日'
+      }
+    }
+  },
+
+  // 補充発注
+  restocking: {
+    title: '補充発注',
+    description: '需要予測に基づき、予算内で補充発注を計画します',
+    budgetLabel: '補充予算',
+    budgetHint: '需要が増加している品目を優先し、次に不足数が多い順に選定します。',
+    recommendedItems: '推奨品目',
+    totalSpent: '合計金額',
+    budgetLeft: '残り予算',
+    noRecommendations: '現在の予算に収まる品目がありません。予算を増やすと推奨品目が表示されます。',
+    placeOrder: '発注する',
+    placingOrder: '発注中...',
+    orderPlaced: '注文 {orderNumber} を送信しました。',
+    viewOrders: '注文ページで確認',
+    loadError: '需要予測の読み込みに失敗しました',
+    submitError: '補充発注に失敗しました',
+    table: {
+      sku: 'SKU',
+      itemName: '品目名',
+      trend: 'トレンド',
+      stock: '在庫数',
+      forecast: '予測需要',
+      quantity: '発注数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム(日)'
     }
   },
 
@@ -302,6 +349,32 @@ export default {
     dueDate: '期限',
     addTask: 'タスクを追加',
     noTasks: 'タスクがありません。上記からタスクを追加してください！'
+  },
+
+  // Purchase Order Modal
+  purchaseOrder: {
+    createTitle: '発注書の作成',
+    viewTitle: '発注書',
+    orderId: '注文ID',
+    itemSku: '商品SKU',
+    itemName: '商品名',
+    shortage: '不足数',
+    units: '個',
+    supplierName: '仕入先名',
+    quantity: '数量',
+    unitCost: '単価 (USD)',
+    total: '合計 (USD)',
+    expectedDeliveryDate: '納品予定日',
+    notes: '備考',
+    poId: '発注書ID',
+    status: 'ステータス',
+    createdDate: '作成日',
+    submit: '発注書を作成',
+    submitting: '作成中...',
+    cancel: 'キャンセル',
+    close: '閉じる',
+    createFailed: '発注書の作成に失敗しました',
+    loadFailed: '発注書の読み込みに失敗しました'
   },
 
   // Language

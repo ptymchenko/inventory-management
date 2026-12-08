@@ -12,6 +12,11 @@
           </router-link>
           <router-link to="/inventory" :class="{ active: $route.path === '/inventory' }">
             {{ t('nav.inventory') }}
+            <span
+              v-if="lowStockCount > 0"
+              class="nav-badge"
+              :aria-label="t('inventory.lowStockBadgeLabel', { count: lowStockCount })"
+            >{{ lowStockCount }}</span>
           </router-link>
           <router-link to="/orders" :class="{ active: $route.path === '/orders' }">
             {{ t('nav.orders') }}
@@ -149,10 +154,27 @@ export default {
       }
     }
 
-    onMounted(loadTasks)
+    // Global low-stock count for the Inventory nav badge. Unfiltered on purpose:
+    // the nav badge must not change when the user changes warehouse/category filters.
+    const lowStockCount = ref(0)
+
+    const loadLowStockCount = async () => {
+      try {
+        const summary = await api.getDashboardSummary()
+        lowStockCount.value = summary.low_stock_items
+      } catch (err) {
+        console.error('Failed to load low stock count:', err)
+      }
+    }
+
+    onMounted(() => {
+      loadTasks()
+      loadLowStockCount()
+    })
 
     return {
       t,
+      lowStockCount,
       showProfileDetails,
       showTasks,
       tasks,
@@ -252,6 +274,20 @@ body {
 .nav-tabs a:hover {
   color: #0f172a;
   background: #f1f5f9;
+}
+
+.nav-badge {
+  display: inline-block;
+  min-width: 1.25rem;
+  margin-left: 0.5rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
 }
 
 .nav-tabs a.active {
